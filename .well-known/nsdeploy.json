@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "tumbuh_kita",
+        "tumbuh_assistant"
+      ],
+      "front_man": "tumbuh_assistant",
+      "network": "tumbuh_kita",
+      "url": "tumbuh_kita"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

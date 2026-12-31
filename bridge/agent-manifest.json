@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "tumbuh_kita"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

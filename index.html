@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbuhKita — Open Agentic Garden Planner for Indonesian Home Growers</title>
+<meta name="description" content="Plan home-garden plantings, compost and catfish feeding with browser agents other websites can call. Perencana kebun rumah, kompos dan pakan lele.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open Agentic Web · agents run in your browser · your key, your choice</p>
+  <h1>TumbuhKita</h1>
+  <p class="lede">A garden planner for Indonesian home growers: what to plant, how many plants fit, when to harvest, how to balance compost, and how much to feed Sangkuriang catfish. Use the page yourself, ask the assistant, or let another website's agent call this network.</p>
+  <p class="lede id">Perencana kebun rumah, kompos dari daun kering dan sisa dapur, serta pakan lele Sangkuriang. Semua hitungan adalah estimasi perencanaan, bukan janji hasil.</p>
+  <p><a class="button" href="#assistant">Ask the assistant</a> <a class="button ghost" href="#planner">Plan manually</a></p>
+</header>
+
+<main>
+<section aria-labelledby="crops-heading">
+  <h2 id="crops-heading">Crops in the planner</h2>
+  <div id="crop-grid" class="crop-grid"></div>
+</section>
+
+<section id="planner" aria-labelledby="planner-heading">
+  <h2 id="planner-heading">Planting planner</h2>
+  <div class="form-row">
+    <label>Crop <select id="crop-select"></select></label>
+    <label>Area (m²) <input id="area" type="number" min="0.1" step="0.1" value="10"></label>
+    <label>Start date <input id="start-date" type="date"></label>
+    <button id="estimate-btn" type="button">Estimate</button>
+    <button id="add-btn" type="button">Add to my plan</button>
+  </div>
+  <pre id="estimate-out" class="out" aria-live="polite">Pick a crop and area, then Estimate. The assistant uses this same calculator.</pre>
+
+  <h3>My plan (version <span id="plan-version">0</span>)</h3>
+  <ul id="plan-list"></ul>
+  <p id="finalized" class="finalized"></p>
+  <div class="form-row">
+    <label>Gardener name <input id="gardener-name" type="text" maxlength="80" placeholder="Your name"></label>
+    <button id="finalize-btn" type="button">Finalize plan</button>
+    <button id="remove-btn" type="button">Remove last</button>
+    <button id="new-btn" type="button">Start new plan</button>
+  </div>
+  <pre id="plan-out" class="out" aria-live="polite"></pre>
+</section>
+
+<section aria-labelledby="compost-heading">
+  <h2 id="compost-heading">Compost balancer</h2>
+  <p>Dry leaves and kitchen waste become compost when browns and greens are roughly balanced.</p>
+  <div class="form-row">
+    <label>Green material (kg) <input id="green" type="number" min="0" step="0.1" value="5"></label>
+    <label>Brown material (kg) <input id="brown" type="number" min="0" step="0.1" value="4"></label>
+    <button id="compost-btn" type="button">Balance my compost</button>
+  </div>
+  <pre id="compost-out" class="out" aria-live="polite"></pre>
+</section>
+
+<section aria-labelledby="fish-heading">
+  <h2 id="fish-heading">Catfish feed estimator</h2>
+  <p>Daily feed for Sangkuriang catfish from fish count and average weight.</p>
+  <div class="form-row">
+    <label>Fish count <input id="fish-count" type="number" min="1" step="1" value="500"></label>
+    <label>Average weight (g) <input id="fish-weight" type="number" min="1" step="1" value="100"></label>
+    <button id="fish-btn" type="button">Estimate feed</button>
+  </div>
+  <pre id="fish-out" class="out" aria-live="polite"></pre>
+</section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask TumbuhKita</h2>
+  <p>Three agents work here: a front assistant, a crop planner, and a soil-and-pond coach. They read this page's real data and call its calculators. Try: “I have 10 m², plan chili starting today”, or “I have 5 kg kitchen scraps and 4 kg dry leaves”.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The site owner pays nothing for model calls. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<section aria-labelledby="agents-heading">
+  <h2 id="agents-heading">For other agents and developers</h2>
+  <p>This is an open agentic website. Its network is published as data, runs in the visitor's browser, and can be called by other agentic websites:</p>
+  <ul>
+    <li><a href="agent-manifest.json">agent-manifest.json</a> — the site manifest</li>
+    <li><a href="tumbuh_kita.network.json">tumbuh_kita.network.json</a> — the resolved agent network (3 agents)</li>
+    <li><a href="links.json">links.json</a> — peer link bindings</li>
+    <li>Network URL: this folder plus <code>tumbuh_kita</code>. Shared public reads (crop catalog, planting, compost and feed estimates) run through the action bridge; writes stay on this page with the visitor.</li>
+  </ul>
+  <p>Estimates only: this site does not sell inputs, diagnose disease from photos, give pesticide dosages, or guarantee yield or income.</p>
+</section>
+</main>
+<footer><p>TumbuhKita · built for the Open Agentic Web Challenge · open source, static hosting, no server, no tracking.</p></footer>
+</body>
+</html>
