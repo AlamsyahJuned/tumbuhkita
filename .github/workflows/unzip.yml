@@ -1,0 +1,30 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -o tumbuhkita.zip -d /tmp/site
+          rm -rf /tmp/site/__MACOSX
+          if [ ! -f /tmp/site/index.html ]; then
+            entries=$(find /tmp/site -mindepth 1 -maxdepth 1 | wc -l)
+            only=$(find /tmp/site -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ "$entries" = "1" ] && [ -n "$only" ]; then
+              cp -a "$only"/. /tmp/site/
+              rm -rf "$only"
+            fi
+          fi
+          cp -a /tmp/site/. .
+          rm -f tumbuhkita.zip
+          rm -f .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract TumbuhKita site"
+          git push
